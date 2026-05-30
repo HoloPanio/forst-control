@@ -8,7 +8,11 @@ fn main() {
         .expect("failed to read standard input");
 
     match score_board(&input) {
-        Ok(output) => print!("{output}"),
+        Ok(output) => {
+            if !output.is_empty() {
+                println!("{output}");
+            }
+        }
         Err(message) => {
             eprintln!("{message}");
             std::process::exit(1);
